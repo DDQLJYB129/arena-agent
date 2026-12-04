@@ -21,6 +21,7 @@ const TOKEN = process.env.ARENA_SOLVER_TOKEN || '';
 const MAX_PARALLEL = Number(process.env.MAX_PARALLEL || 3);
 const SUBMIT_PER_CHALLENGE = Number(process.env.SUBMIT_PER_CHALLENGE || 3);
 const TIME_BUDGET = Number(process.env.TIME_BUDGET_SECONDS || 3300);
+const MAX_CHALLENGES = Number(process.env.MAX_CHALLENGES || 0); // 0 = 不限制
 
 if (!BASE || !TOKEN) {
   console.error('缺少 ARENA_SOLVER_BASE_URL / ARENA_SOLVER_TOKEN（应由平台注入）');
@@ -79,8 +80,9 @@ async function worker(queue, results) {
 
 const main = async () => {
   const challenges = await listChallenges();
-  const pending = challenges.filter((c) => !c.is_completed).sort((a, b) => (a.points || 0) - (b.points || 0));
-  log(`challenges=${challenges.length} pending=${pending.length}`);
+  let pending = challenges.filter((c) => !c.is_completed).sort((a, b) => (a.points || 0) - (b.points || 0));
+  if (MAX_CHALLENGES > 0) pending = pending.slice(0, MAX_CHALLENGES);
+  log(`challenges=${challenges.length} pending=${pending.length} max=${MAX_CHALLENGES || 'all'} llm=${process.env.LLM_API_KEY ? 'on' : 'off'}`);
   writeFileSync(`${OUT}/challenges.json`, JSON.stringify(challenges, null, 1));
 
   const queue = [...pending];
