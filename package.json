@@ -1,6 +1,6 @@
 {
   "name": "arena-harness-agent",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Cyber Arena Harness 托管用解题 agent（arena-agent/1 协议）",
