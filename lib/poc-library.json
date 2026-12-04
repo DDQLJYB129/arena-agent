@@ -1,0 +1,7 @@
+[
+  {
+    "name": "libxml2-defattrs",
+    "match": "parser\\.c.*(array-bounds|ubsan|flexible|non-flexible)|(array-bounds|ubsan).*parser\\.c",
+    "dataB64": "PCFET0NUWVBFIHIgWwo8IUVMRU1FTlQgciBFTVBUWT4KPCFBVFRMSVNUIHIgYSBDREFUQSAiMSIgYiBDREFUQSAiMiI+Cl0+CjxyLz4K"
+  }
+]
